@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<title>Klaravik: design system, prototypes and AI agents · Herick Zerunian</title>
+<meta name="description" content="Case study from Klaravik: rebuilding the design foundations, testing ideas as working prototypes in code, and building AI agents for routine design work." />
+<style>
+  :root{
+    --white:#ffffff;--bg:#ffffff;--bg-soft:#f4f8fb;--ink:#000000;--ink-soft:#5b6b78;
+    --line:#dfe7ee;--accent:#338fd5;--accent-soft:#eaf2f9;--accent-2:#93bdde;--radius:16px;--maxw:780px;
+    --kvk:#0a5c2e;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block;border-radius:12px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand .dot{width:26px;height:26px;background:url(assets/mark.png) center/contain no-repeat}
+  .back{color:var(--ink-soft);font-size:15px}
+  .hero{padding:64px 0 32px}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:16px 0 18px}
+  .hero .sub{font-size:20px;color:var(--ink-soft)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;margin:36px 0}
+  .facts div .l{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:6px}
+  .facts div .v{font-size:15px;font-weight:600}
+  @media(max-width:640px){.facts{grid-template-columns:1fr 1fr;gap:24px}}
+  .tldr{font-size:18px;line-height:1.6;color:#1c2228;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:8px}
+  .tldr strong{color:var(--accent)}
+  .outcomes{background:var(--kvk);color:#fff;border-radius:20px;padding:36px;margin:40px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .outcomes .o .n{font-family:var(--serif);font-size:26px;font-weight:600;color:#fff;line-height:1.1}
+  .outcomes .o .d{color:#bfe0cb;font-size:14px;margin-top:6px}
+  @media(max-width:640px){.outcomes{grid-template-columns:1fr;gap:20px}}
+  section.block{padding:20px 0}
+  section.block h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em;margin:24px 0 12px}
+  section.block h3{font-size:18px;margin:28px 0 8px}
+  section.block p{font-size:17px;color:#1c2228;margin-bottom:16px}
+  section.block p.muted{color:var(--ink-soft)}
+  ul.clean{list-style:none;margin:8px 0 16px}
+  ul.clean li{position:relative;padding-left:24px;margin-bottom:10px;font-size:17px;color:#1c2228}
+  ul.clean li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .callout{background:var(--accent-soft);border-left:4px solid var(--accent);padding:20px 24px;border-radius:0 12px 12px 0;margin:24px 0;font-size:17px}
+  .callout strong{display:block;margin-bottom:4px}
+  figure{margin:28px 0}
+  figure figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px;text-align:center}
+  .ba figcaption{margin-top:6px;font-weight:600;color:var(--ink)}
+  .ba .tag{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-weight:600}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  @media(max-width:560px){.two{grid-template-columns:1fr}}
+  .nextnav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:48px;padding:32px 0;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-soft);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span> Herick Zerunian</a>
+    <a class="back" href="index.html">← All work</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Product design · Design systems · Prototyping</p>
+    <h1>Design system, prototypes and AI agents at Klaravik</h1>
+    <p class="sub">How I rebuilt the design foundations, tested ideas as working prototypes in code, and built AI agents to take over routine design work.</p>
+    <div class="facts">
+      <div><div class="l">Company</div><div class="v">Klaravik</div></div>
+      <div><div class="l">Industry</div><div class="v">Online auctions</div></div>
+      <div><div class="l">My role</div><div class="v">UX and Product Designer</div></div>
+      <div><div class="l">Period</div><div class="v">March – December 2026</div></div>
+    </div>
+    <figure><img src="assets/klaravik/cs-filters.jpg" alt="Search results page for Klaravik with the filter panel open on the left and active filters shown as tags above the results" /></figure>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="tldr"><strong>In short.</strong> Klaravik is an online auction site for machines, vehicles and equipment. I was the product designer in the storefront squad, working every day with about ten developers and one product manager, and part of Klaravik's design team.</p>
+
+  <div class="outcomes" role="group" aria-label="Highlights">
+    <div class="o"><div class="n">Weeks → days</div><div class="d">the time it takes me to build a working prototype of a complete flow</div></div>
+    <div class="o"><div class="n">15 pages measured</div><div class="d">the live site recorded at four screen widths before any proposal</div></div>
+    <div class="o"><div class="n">2 plugins</div><div class="d">built for AI agents, used by other designers and the marketing team</div></div>
+  </div>
+
+  <section class="block">
+    <h2>A design system, from the inside</h2>
+    <p>Klaravik had colours, fonts and a set of components, but no shared rules for when to use what. I built foundations with rules and examples: colour, typography, spacing and sizes, elevation, focus, layout grid and icons. On top of them come the core components, and one documentation page for everyone.</p>
+    <ul class="clean">
+      <li><strong>Measure first.</strong> I recorded what the live site shows today, so every proposal started from real needs.</li>
+      <li><strong>Name by job.</strong> Every value is named by what it does, such as "main action" or "error", not by how it looks.</li>
+      <li><strong>Prove it on real pages.</strong> I rebuilt real pages in light and dark mode and calculated the contrast of every text and background pair.</li>
+    </ul>
+    <div class="two">
+      <figure style="margin:0"><img src="assets/klaravik/cs-design-system.jpg" alt="Overview page of the Klaravik Design System documentation, with a menu of foundations and components on the left" loading="lazy" /></figure>
+      <figure style="margin:0"><img src="assets/klaravik/cs-buttons.jpg" alt="A grid of buttons shown on a light and a dark background, in primary, secondary and tertiary strengths of green, with red for destructive actions" loading="lazy" /></figure>
+    </div>
+    <figcaption style="font-size:14px;color:var(--ink-soft);margin-top:10px;text-align:center">The documentation page, and the button colours now proposed to the team.</figcaption>
+    <p class="muted">Status: presented to the team as a proposal, and under review.</p>
+  </section>
+
+  <section class="block">
+    <h2>Prototypes that behave like the product</h2>
+    <p>A Figma prototype links static pictures. It cannot show a filter counting results or a form checking its input. I started building prototypes in HTML, CSS and JavaScript on my own initiative, with an AI agent doing the coding. Reviews became hands-on: the squad and stakeholders clicked through the prototype together and took decisions in the meeting.</p>
+    <ul class="clean">
+      <li><strong>Search and filters.</strong> Three decisions were settled on the prototype: one location group, results that update at once, and active filters shown as tags. Status: still in design.</li>
+      <li><strong>Company accounts.</strong> One flow with three branches for companies outside Sweden, with every state included: errors, an account that already exists, a failed company check, the activation e-mail and the first login. Status: in development, built from the prototype.</li>
+    </ul>
+    <figure><img src="assets/klaravik/cs-account.jpg" alt="Account creation prototype. A panel on the right asks which account type to create, and a menu on the left lets reviewers jump between steps" loading="lazy" /></figure>
+  </section>
+
+  <section class="block">
+    <h2>An AI agent as a working partner</h2>
+    <p>I work with an AI agent connected to Figma and to the browser. The agent reads the files, measures and builds. I set the direction, review every result and make the decisions. A few rules keep the work reliable:</p>
+    <ul class="clean">
+      <li><strong>Measure, do not guess.</strong> Contrast, sizes and colours are read from the real file or the live page.</li>
+      <li><strong>A second agent reviews the first</strong> before I call the work done.</li>
+      <li><strong>Proposals stay proposals.</strong> While a change is under discussion, the shared library is never changed.</li>
+      <li><strong>Decisions are mine.</strong> Each choice is logged with its reason and date.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Working with others</h2>
+    <p>I was the only designer in my squad, but not on my own. I showed work in progress in our regular design critique, defined requirements together with the product manager and developers, and adopted the developers' own format for design token names so design and code use the same words. I also shared the method: presentations, one-to-one teaching, a step-by-step guide, and sharing sessions with designers at Auksjonen, the TBAuctions brand in Norway.</p>
+  </section>
+
+  <section class="block">
+    <h2>What I learned</h2>
+    <ul class="clean">
+      <li><strong>Measure before proposing.</strong> The inventory of the live site ended most debates early.</li>
+      <li><strong>Use the developers' language.</strong> Adopting their token format cost me nothing and made the system theirs too.</li>
+      <li><strong>AI needs rules and a reviewer.</strong> The agents were fast from day one. They became reliable with written guidelines, saved corrections and an independent check.</li>
+      <li><strong>Next time</strong> I would bring users in earlier. Much of my evidence came from expert review and live-site analysis.</li>
+    </ul>
+  </section>
+
+  <div class="nextnav">
+    <a href="index.html">← All work</a>
+    <a href="case-hyperplay.html">Next: HyperPlay →</a>
+  </div>
+</div>
+</main>
+
+<footer>© <span id="yr"></span> Herick Zerunian · Product Designer · <a href="mailto:zerunian@gmail.com">zerunian@gmail.com</a></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

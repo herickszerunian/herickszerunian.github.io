@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<title>HyperPlay — Case Study · Herick Zerunian</title>
+<meta name="description" content="Case study: designing the visual world of HyperPlay, a web3-native game launcher — brand, mascots, campaigns, motion and in-app UI." />
+<style>
+  :root{
+    --white:#ffffff;--bg:#ffffff;--bg-soft:#f4f8fb;--ink:#000000;--ink-soft:#5b6b78;
+    --line:#dfe7ee;--accent:#338fd5;--accent-soft:#eaf2f9;--accent-2:#93bdde;--radius:16px;--maxw:780px;
+    --hp:#6a3df0;--hp-dark:#1b1340;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block;border-radius:12px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:980px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink)}
+  .brand:hover{text-decoration:none}
+  .brand .dot{width:26px;height:26px;background:url(assets/mark.png) center/contain no-repeat}
+  .back{color:var(--ink-soft);font-size:15px}
+  .hero{padding:64px 0 32px}
+  .eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+  .hero h1{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:16px 0 18px}
+  .hero .sub{font-size:20px;color:var(--ink-soft)}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;margin:36px 0}
+  .facts div .l{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:6px}
+  .facts div .v{font-size:15px;font-weight:600}
+  @media(max-width:640px){.facts{grid-template-columns:1fr 1fr;gap:24px}}
+  .tldr{font-size:18px;line-height:1.6;color:#1c2228;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:8px}
+  .tldr strong{color:var(--accent)}
+  .outcomes{background:var(--hp-dark);color:#fff;border-radius:20px;padding:36px;margin:40px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .outcomes .o .n{font-family:var(--serif);font-size:26px;font-weight:600;color:#fff;line-height:1.1}
+  .outcomes .o .d{color:#c5bdf0;font-size:14px;margin-top:6px}
+  @media(max-width:640px){.outcomes{grid-template-columns:1fr;gap:20px}}
+  section.block{padding:20px 0}
+  section.block h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:-.01em;margin:24px 0 12px}
+  section.block p{font-size:17px;color:#1c2228;margin-bottom:16px}
+  section.block p.muted{color:var(--ink-soft)}
+  ul.clean{list-style:none;margin:8px 0 16px}
+  ul.clean li{position:relative;padding-left:24px;margin-bottom:10px;font-size:17px;color:#1c2228}
+  ul.clean li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .callout{background:var(--accent-soft);border-left:4px solid var(--accent);padding:20px 24px;border-radius:0 12px 12px 0;margin:24px 0;font-size:17px}
+  .callout strong{display:block;margin-bottom:4px}
+  figure{margin:28px 0}
+  figure figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px;text-align:center}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:560px){.two{grid-template-columns:1fr}}
+  .darkstage{background:var(--hp-dark);border-radius:16px;padding:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:center;justify-items:center}
+  .darkstage img{max-height:200px;width:auto;border-radius:0}
+  @media(max-width:560px){.darkstage{grid-template-columns:1fr 1fr;gap:16px}}
+  .uistage{background:var(--hp-dark);border-radius:16px;padding:28px;display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .uistage .navimg{max-height:340px;width:auto;border-radius:10px}
+  section.block h3{font-size:18px;margin:28px 0 8px}
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+  .badges figure{margin:0}
+  .badges img{border-radius:12px;width:100%;display:block}
+  .badges figcaption{font-size:13px;color:var(--ink-soft);margin-top:6px;text-align:center;text-transform:capitalize}
+  @media(max-width:560px){.badges{grid-template-columns:1fr 1fr}}
+  .videos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+  .vid{margin:0}
+  .vid .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;cursor:pointer;display:block;width:100%;padding:0;border:0}
+  .vid .frame .poster{width:100%;height:100%;object-fit:cover;display:block}
+  .vid .frame .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,8,30,.25);transition:background .2s}
+  .vid .frame:hover .ov{background:rgba(10,8,30,.10)}
+  .vid .frame .pbtn{width:68px;height:48px;background:#ff0000;border-radius:14px;position:relative;transition:transform .2s}
+  .vid .frame:hover .pbtn{transform:scale(1.08)}
+  .vid .frame .pbtn::after{content:"";position:absolute;top:50%;left:50%;transform:translate(-38%,-50%);border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+  .vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid figcaption{font-size:14px;color:var(--ink-soft);margin-top:8px;text-align:center}
+  .vid figcaption a{color:var(--ink-soft)}
+  @media(max-width:560px){.videos{grid-template-columns:1fr}}
+  .nextnav{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:48px;padding:32px 0;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-soft);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span> Herick Zerunian</a>
+    <a class="back" href="index.html">← All work</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Brand · Motion · Product · Web3</p>
+    <h1>Building the visual world of HyperPlay</h1>
+    <p class="sub">Two years shaping a web3-native game launcher's brand — from campaigns and mascots to motion and in-app UI.</p>
+    <div class="facts">
+      <div><div class="l">Client</div><div class="v">HyperPlay</div></div>
+      <div><div class="l">Industry</div><div class="v">Web3 gaming</div></div>
+      <div><div class="l">My role</div><div class="v">Digital Designer</div></div>
+      <div><div class="l">Year</div><div class="v">2023–2024</div></div>
+    </div>
+    <figure><img src="assets/hyperplay/hp-key.jpg" alt="HyperPlay — Web3 Game Store key art" /></figure>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="tldr"><strong>In short —</strong> HyperPlay is a web3-native game launcher and store. As digital designer I worked across the whole brand: campaign artwork, a recurring Community Game Night series, mascots, motion, merch — and the product itself, from the app's navigation to achievement badges and quest states.</p>
+
+  <div class="outcomes" role="group" aria-label="Highlights">
+    <div class="o"><div class="n">End-to-end</div><div class="d">brand, motion, merch and in-app product UI</div></div>
+    <div class="o"><div class="n">Campaign series</div><div class="d">recurring Community Game Night &amp; game-release artwork</div></div>
+    <div class="o"><div class="n">Characters &amp; icons</div><div class="d">mascots, achievement badges and quest states</div></div>
+  </div>
+
+  <section class="block">
+    <h2>Context</h2>
+    <p>HyperPlay is a web3-native game launcher and store — players install games from the Epic Store, GOG or HyperPlay's own store, all in one place. It's an emerging, fast-moving space, and the brand had to feel bold and playful enough to stand out in gaming while staying clear and trustworthy.</p>
+  </section>
+
+  <section class="block">
+    <h2>My role</h2>
+    <p>As digital designer I created content and assets across the brand and product:</p>
+    <ul class="clean">
+      <li>Campaign and social artwork, including the recurring Community Game Night series</li>
+      <li>A library of achievement badges and in-app iconography</li>
+      <li>Motion — logo animations and promo videos</li>
+      <li>In-app UI assets, merch and event collateral</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>The brand world</h2>
+    <p>A deep-purple, neon-lit "cosmic" world runs through everything — energetic and gamer-native, but controlled enough to keep the product legible. It's the connective tissue across campaigns, the app and merch.</p>
+    <figure><img src="assets/hyperplay/hp-brandworld.jpg" alt="HyperPlay cosmic key art with the logo in the sky" /></figure>
+  </section>
+
+  <section class="block">
+    <h2>Campaigns</h2>
+    <p>The recurring Community Game Night series gave each event its own key art while staying unmistakably HyperPlay — a consistent header system wrapped around very different game worlds.</p>
+    <div class="two">
+      <figure style="margin:0"><img src="assets/hyperplay/campaigns/camp-spiritforce.jpg" alt="Community Game Night — Spirit Force Arena" loading="lazy" /></figure>
+      <figure style="margin:0"><img src="assets/hyperplay/campaigns/camp-cityofgreed.jpg" alt="Community Game Night — City of Greed" loading="lazy" /></figure>
+      <figure style="margin:0"><img src="assets/hyperplay/campaigns/camp-altiros.jpg" alt="Community Game Night — Altiros" loading="lazy" /></figure>
+      <figure style="margin:0"><img src="assets/hyperplay/campaigns/camp-br1.jpg" alt="Community Game Night — BR1" loading="lazy" /></figure>
+    </div>
+    <figcaption style="font-size:14px;color:var(--ink-soft);margin-top:10px;text-align:center">One header system, very different game worlds</figcaption>
+  </section>
+
+  <section class="block">
+    <h2>Motion</h2>
+    <p>Motion brought the brand to life across promos and announcements — logo reveals, a feature presentation, and event films like ETHDenver.</p>
+    <div class="videos">
+      <figure class="vid">
+        <a class="frame" href="https://www.youtube.com/watch?v=6bar1UmeYRg" target="_blank" rel="noopener" aria-label="Watch on YouTube: HyperPlay feature video presentation">
+          <img class="poster" src="https://i.ytimg.com/vi/6bar1UmeYRg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/6bar1UmeYRg/hqdefault.jpg'" alt="HyperPlay feature video presentation" loading="lazy">
+          <span class="ov" aria-hidden="true"><span class="pbtn"></span></span>
+        </a>
+        <figcaption><a href="https://www.youtube.com/watch?v=6bar1UmeYRg" target="_blank" rel="noopener">Feature video presentation ↗</a></figcaption>
+      </figure>
+      <figure class="vid">
+        <a class="frame" href="https://www.youtube.com/watch?v=nBqXYC3ZGe0" target="_blank" rel="noopener" aria-label="Watch on YouTube: HyperPlay ETHDenver presentation">
+          <img class="poster" src="https://i.ytimg.com/vi/nBqXYC3ZGe0/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/nBqXYC3ZGe0/hqdefault.jpg'" alt="HyperPlay ETHDenver presentation" loading="lazy">
+          <span class="ov" aria-hidden="true"><span class="pbtn"></span></span>
+        </a>
+        <figcaption><a href="https://www.youtube.com/watch?v=nBqXYC3ZGe0" target="_blank" rel="noopener">ETHDenver presentation ↗</a></figcaption>
+      </figure>
+      <figure class="vid">
+        <a class="frame" href="https://www.youtube.com/watch?v=aNwqZHWowtM" target="_blank" rel="noopener" aria-label="Watch on YouTube: HyperPlay logo animation opening">
+          <img class="poster" src="https://i.ytimg.com/vi/aNwqZHWowtM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/aNwqZHWowtM/hqdefault.jpg'" alt="HyperPlay logo animation opening" loading="lazy">
+          <span class="ov" aria-hidden="true"><span class="pbtn"></span></span>
+        </a>
+        <figcaption><a href="https://www.youtube.com/watch?v=aNwqZHWowtM" target="_blank" rel="noopener">Logo animation — opening ↗</a></figcaption>
+      </figure>
+      <figure class="vid">
+        <a class="frame" href="https://www.youtube.com/watch?v=72O4gjGvqd0" target="_blank" rel="noopener" aria-label="Watch on YouTube: HyperPlay logo animation">
+          <img class="poster" src="assets/hyperplay/hp-logoanim-poster.jpg" alt="HyperPlay logo animation" loading="lazy">
+          <span class="ov" aria-hidden="true"><span class="pbtn"></span></span>
+        </a>
+        <figcaption><a href="https://www.youtube.com/watch?v=72O4gjGvqd0" target="_blank" rel="noopener">Logo animation ↗</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Product: UI &amp; gamification</h2>
+    <p>Inside the app, I designed gamification graphics — the states a quest moves through (available, eligible, claimed) and a full set of achievement badges — so the playful brand carried all the way into the product without getting in the way of using it.</p>
+    <figure><img src="assets/hyperplay/hp-ui-quest1.png" alt="Quest states — available, eligible, claimed" /><figcaption>Quest states: available · eligible · claimed</figcaption></figure>
+
+    <h3>Achievement badges</h3>
+    <p>A set of achievement badges built for the product — one emblem per game genre, all sharing a single metallic, neon-purple style so they read as a family in the app.</p>
+    <div class="badges">
+      <figure><img src="assets/hyperplay/ach/ach-action.jpg" alt="Action genre achievement badge" loading="lazy"><figcaption>Action</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-adventure.jpg" alt="Adventure genre achievement badge" loading="lazy"><figcaption>Adventure</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-rpg.jpg" alt="RPG genre achievement badge" loading="lazy"><figcaption>RPG</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-strategy.jpg" alt="Strategy genre achievement badge" loading="lazy"><figcaption>Strategy</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-sport.jpg" alt="Sport genre achievement badge" loading="lazy"><figcaption>Sport</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-race.jpg" alt="Race genre achievement badge" loading="lazy"><figcaption>Race</figcaption></figure>
+      <figure><img src="assets/hyperplay/ach/ach-simulation.jpg" alt="Simulation genre achievement badge" loading="lazy"><figcaption>Simulation</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Merch</h2>
+    <p>The brand extended into merch for the team and community — apparel built around the "Freedom to Game" artwork, with bold character graphics on the back and a clean logo lockup on the front.</p>
+    <figure><img src="assets/hyperplay/hp-merch-tee.jpg" alt="HyperPlay Freedom to Game t-shirt, front and back on model" /><figcaption>"Freedom to Game" tee — front &amp; back</figcaption></figure>
+    <figure><img src="assets/hyperplay/hp-merch-hoodie.jpg" alt="HyperPlay hoodie, front and back" /><figcaption>HyperPlay hoodie — front &amp; back</figcaption></figure>
+  </section>
+
+  <section class="block">
+    <h2>Events</h2>
+    <p>The brand also showed up in person — booth design for events like the YGG gathering, carrying the cosmic-arcade look into physical space.</p>
+    <figure><img src="assets/hyperplay/hp-booth.jpg" alt="HyperPlay event booth design" loading="lazy" /><figcaption>Event booth — YGG</figcaption></figure>
+  </section>
+
+  <section class="block">
+    <h2>Outcome</h2>
+    <p>Across two years, the work added up to a consistent visual world — one bold, recognisable brand running from a community campaign to the inside of the product, helping a young web3 launcher feel established and alive.</p>
+  </section>
+
+  <section class="block">
+    <h2>What I'd explore next</h2>
+    <p>With the brand and core UI in place, the next step I'd push for is a proper design system — tokenised components and motion guidelines — so the look stays consistent as the app and team scale, and so new game campaigns can be produced faster without losing craft.</p>
+  </section>
+
+  <div class="nextnav">
+    <a href="index.html">← All work</a>
+    <a href="case-absolute-climate.html">Next: Absolute Climate →</a>
+  </div>
+</div>
+</main>
+
+<footer>© <span id="yr"></span> Herick Zerunian · Product Designer · <a href="mailto:zerunian@gmail.com">zerunian@gmail.com</a></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

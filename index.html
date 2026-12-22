@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<title>Herick Zerunian — Product Designer</title>
+<meta name="description" content="Product designer blending UX, research, and 12+ years of visual craft. I design clear, human-centred products — currently at HyperPlay." />
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f4f8fb;
+    --ink:#000000;
+    --ink-soft:#5b6b78;
+    --line:#dfe7ee;
+    --accent:#338fd5;
+    --accent-soft:#eaf2f9;
+    --accent-2:#93bdde;
+    --radius:16px;
+    --maxw:1080px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:16px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:99}
+
+  /* Nav */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+  .brand .dot{width:26px;height:26px;background:url(assets/mark.png) center/contain no-repeat}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:var(--ink-soft);font-size:15px;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:15px;font-weight:500;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-1px);background:var(--accent)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--bg-soft);color:var(--ink)}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+  /* Hero */
+  .hero{padding:96px 0 72px}
+  .hero .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero p.lead{font-size:clamp(17px,2.2vw,21px);color:var(--ink-soft);max-width:60ch;margin-top:26px}
+  .hero .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .hero .meta{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+  .hero .meta div .n{font-family:var(--serif);font-size:28px;font-weight:600}
+  .hero .meta div .l{font-size:14px;color:var(--ink-soft)}
+
+  /* Section heading */
+  .section{padding:72px 0}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px;gap:16px;flex-wrap:wrap}
+  .section-head h2{font-family:var(--serif);font-size:clamp(26px,3.5vw,38px);font-weight:600;letter-spacing:-.01em}
+  .section-head .kicker{color:var(--ink-soft);font-size:15px}
+
+  /* Work cards */
+  .work{display:grid;gap:28px}
+  .card{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-soft);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(20,20,15,.35)}
+  .card .thumb{background:#fff;display:flex;align-items:center;justify-content:center;padding:36px;min-height:260px}
+  .card .thumb img{max-height:200px;object-fit:contain;width:auto}
+  .card .body{padding:36px;display:flex;flex-direction:column;justify-content:center}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tag{font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px;font-weight:600}
+  .card h3{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+  .card p{color:var(--ink-soft);font-size:16px}
+  .card .role{font-size:13px;color:var(--ink-soft);margin-top:14px;font-weight:500}
+  .card .arrow{margin-top:20px;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .card.alt{grid-template-columns:1fr 1.1fr}
+  .card.alt .thumb{order:2}
+  .card.soon{opacity:1}
+  .card.soon .thumb{background:linear-gradient(135deg,#000000,#338fd5);color:#fff;font-family:var(--serif);font-size:30px;font-weight:600}
+  .badge-soon{font-size:12px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+  @media(max-width:760px){.card,.card.alt{grid-template-columns:1fr}.card.alt .thumb{order:0}}
+
+  /* Capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cap{padding:26px;border:1px solid var(--line);border-radius:var(--radius)}
+  .cap h4{font-size:17px;margin-bottom:8px}
+  .cap p{color:var(--ink-soft);font-size:15px}
+  @media(max-width:760px){.caps{grid-template-columns:1fr}}
+
+  /* About */
+  .about{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
+  .about img{border-radius:var(--radius);width:100%;aspect-ratio:3/4;object-fit:cover}
+  .about p{font-size:17px;color:var(--ink-soft);margin-bottom:16px}
+  .about p strong{color:var(--ink)}
+  @media(max-width:760px){.about{grid-template-columns:1fr}.about img{max-width:260px}}
+
+  /* Contact */
+  .contact{background:var(--ink);color:#fff;border-radius:24px;padding:64px 40px;text-align:center;margin:0 24px 64px}
+  .contact h2{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:-.01em;max-width:18ch;margin:0 auto}
+  .contact p{color:#b7b5ac;margin-top:16px;font-size:17px}
+  .contact .cta{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+  .contact .btn{background:#fff;color:var(--ink)}
+  .contact .btn:hover{background:var(--accent);color:#fff}
+  .contact .btn-ghost{background:transparent;color:#fff;border-color:#403e36}
+  .contact .btn-ghost:hover{background:rgba(255,255,255,.08);color:#fff}
+
+  footer{border-top:1px solid var(--line);padding:32px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--ink-soft);font-size:14px}
+  .foot a{color:var(--ink-soft)}
+  .foot a:hover{color:var(--ink)}
+
+  /* Experience + Education */
+  .cv{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
+  .cv h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:24px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .t{font-weight:600;font-size:16px}
+  .row .s{font-size:14px;color:var(--ink-soft);margin-top:2px}
+  .row .yr{font-size:13px;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{font-size:13px;border:1px solid var(--line);color:var(--ink-soft);padding:6px 12px;border-radius:999px}
+  @media(max-width:760px){.cv{grid-template-columns:1fr;gap:40px}}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .quote{border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;background:var(--bg)}
+  .quote .mark{color:var(--accent-2);font-family:var(--serif);font-size:56px;line-height:1;display:block;height:26px;margin-bottom:6px}
+  .quote p{font-size:16px;color:var(--ink);margin-bottom:18px}
+  .quote .nm{font-weight:600;font-size:15px;display:block}
+  .quote .rl{font-size:13px;color:var(--ink-soft)}
+  @media(max-width:760px){.quotes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span> Herick Zerunian</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="more-work.html">More work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Product Designer · Malmö, Sweden</p>
+    <h1>I design products and brands that feel <em>simple</em> — and tell a story.</h1>
+    <p class="lead">Product designer with 12+ years of design craft across product, branding and visual storytelling. I work from research to interface, blending creativity with strategic thinking to make things clear, human, and memorable.</p>
+    <div class="cta">
+      <a class="btn" href="#work">See selected work</a>
+      <a class="btn btn-ghost" href="CV-Herick.pdf" download>Download CV</a>
+    </div>
+    <div class="meta">
+      <div><div class="n">12+ yrs</div><div class="l">Design &amp; visual craft</div></div>
+      <div><div class="n">End&#8209;to&#8209;end</div><div class="l">Research → UI → handoff</div></div>
+      <div><div class="n">Product · Brand · Motion</div><div class="l">What I work across</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected work</h2>
+      <span class="kicker">A few projects, with the thinking and outcomes behind them.</span>
+    </div>
+    <div class="work">
+
+      <!-- Klaravik -->
+      <article class="card alt">
+        <div class="thumb" style="padding:0">
+          <img src="assets/klaravik/cs-filters.jpg" alt="Klaravik search results page with the redesigned filter panel" loading="lazy" style="max-height:none;width:100%;height:100%;object-fit:cover;object-position:top" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Product design</span><span class="tag">Design system</span><span class="tag">Prototyping</span></div>
+          <h3>Design system, prototypes and AI agents at Klaravik</h3>
+          <p>How I rebuilt the design foundations, tested ideas as working prototypes in code, and built AI agents to take over routine design work.</p>
+          <div class="role">Role: UX and Product Designer · 2026</div>
+          <a class="arrow" href="case-klaravik.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- Absolute Climate -->
+      <article class="card">
+        <div class="thumb">
+          <img src="assets/brand/absolute-climate-logo.png" alt="Absolute Climate logo" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Brand</span><span class="tag">Identity</span><span class="tag">Climate tech</span></div>
+          <h3>A credible identity for carbon-removal QA</h3>
+          <p>The full visual identity and brand book for Absolute Climate — a layered logomark and a deep-space system built to feel scientific, trustworthy and human, from field sensor to pitch deck.</p>
+          <div class="role">Role: Brand Designer · 2024</div>
+          <a class="arrow" href="case-absolute-climate.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- HyperPlay -->
+      <article class="card alt">
+        <div class="thumb" style="padding:0">
+          <img src="assets/hyperplay/hp-key.jpg" alt="HyperPlay key art" loading="lazy" style="max-height:none;width:100%;height:100%;object-fit:cover" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Brand</span><span class="tag">Motion</span><span class="tag">Product</span></div>
+          <h3>The visual world of HyperPlay</h3>
+          <p>Two years designing a web3 game launcher's brand — campaigns, motion and merch, plus in-app UI, achievement badges and quest states.</p>
+          <div class="role">Role: Digital Designer · 2023–2024</div>
+          <a class="arrow" href="case-hyperplay.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- Blankt -->
+      <article class="card">
+        <div class="thumb" style="background:#1e2332">
+          <img src="https://herickzerunian796718288.wordpress.com/wp-content/uploads/2022/10/logo_blankt-final-version-1.png" alt="Blankt art-creation tool logo" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">UX/UI</span><span class="tag">Research</span><span class="tag">Mobile-first</span></div>
+          <h3>An art tool anyone can use</h3>
+          <p>Redesigned Blankt's poster editor so beginners and pros could both create with confidence — rethinking the toolbar, canvas and layer system, starting mobile-first.</p>
+          <div class="role">Role: UX/UI Designer · usability testing with 6 users</div>
+          <a class="arrow" href="case-blankt.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- Conversionista -->
+      <article class="card alt">
+        <div class="thumb">
+          <img src="https://herickzerunian796718288.wordpress.com/wp-content/uploads/2022/08/screen-shot-2022-06-13-at-17.04.15-1.png" alt="Conversionista! website redesign" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">UX/UI</span><span class="tag">Data-driven</span><span class="tag">CRO</span></div>
+          <h3>A data-led website revamp</h3>
+          <p>Redesigned Conversionista!'s site using Google Analytics, Hotjar and Maze — turning research into a hypothesis-driven redesign that kept the brand's bold personality.</p>
+          <div class="role">Role: UX/UI Designer &amp; Researcher · team project</div>
+          <a class="arrow" href="case-conversionista.html">Read case study →</a>
+        </div>
+      </article>
+
+      <!-- Skald -->
+      <article class="card">
+        <div class="thumb">
+          <img src="https://herickzerunian796718288.wordpress.com/wp-content/uploads/2022/08/logo-fx-03-1.png" alt="Skald voice assistant logo" loading="lazy" />
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Product Design</span><span class="tag">Voice / NLP</span><span class="tag">Concept</span></div>
+          <h3>A storytelling voice companion</h3>
+          <p>Combined 360° sound and NLP to prototype a virtual storyteller that makes reading and listening more immersive — exploring voice as an interface.</p>
+          <div class="role">Role: Product Designer · concept &amp; prototype</div>
+          <a class="arrow" href="case-skald.html">Read case study →</a>
+        </div>
+      </article>
+
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a class="btn btn-ghost" href="more-work.html">View visual design &amp; more work →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="section" style="background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How I work</h2>
+      <span class="kicker">From the messy start to a clean, shippable end.</span>
+    </div>
+    <div class="caps">
+      <div class="cap"><h4>Research &amp; discovery</h4><p>User testing, interviews, analytics and behavioural data (Hotjar, GA, Maze) to find the real problem before designing the solution.</p></div>
+      <div class="cap"><h4>Interaction &amp; UI</h4><p>Flows, wireframes and polished, accessible interfaces in Figma — built mobile-first and ready for engineering handoff.</p></div>
+      <div class="cap"><h4>Story &amp; craft</h4><p>12+ years in brand, motion and visual design. I use storytelling and craft to make products people remember.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What people say</h2>
+      <span class="kicker">From teammates, managers and fellow designers I've worked with.</span>
+    </div>
+    <div class="quotes">
+      <figure class="quote">
+        <span class="mark" aria-hidden="true">&ldquo;</span>
+        <p>I'd recommend Herick for any UI/UX or graphic design position. Working alongside him at HyperPlay, his eye for detail and creative, innovative approach showed in everything — and he's an exceptional teammate, always eager to give and receive feedback.</p>
+        <figcaption><span class="nm">Biliane Silva</span><span class="rl">Software Engineer, CoinFello · worked together at HyperPlay</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="mark" aria-hidden="true">&ldquo;</span>
+        <p>His commitment, creativity and problem-solving consistently impressed me. He has a deep understanding of human-centred design and a strong ability to translate user needs into intuitive, impactful solutions — a true asset to any team.</p>
+        <figcaption><span class="nm">Débora Moura Öhberg</span><span class="rl">UX Designer &amp; Researcher</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="mark" aria-hidden="true">&ldquo;</span>
+        <p>Herick is a rockstar! The positivity, creativity and ideation this Brazilian viking brings to the design process is unmatched — he balances thinking outside the box with keeping concepts realistic and doable. Highly recommend him!</p>
+        <figcaption><span class="nm">Haakon Skylstad Tynes</span><span class="rl">Designer</span></figcaption>
+      </figure>
+      <figure class="quote">
+        <span class="mark" aria-hidden="true">&ldquo;</span>
+        <p>Reliable and consistent — the team never had to worry about deadlines or quality. He even volunteered to present his program to over a hundred applicants, who were impressed by his work.</p>
+        <figcaption><span class="nm">Angelica Ferneborg</span><span class="rl">Admissions, Hyper Island · managed Herick</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about">
+      <img src="assets/herick-portrait.jpg" alt="Portrait of Herick Zerunian" loading="lazy" />
+      <div>
+        <div class="section-head" style="margin-bottom:20px"><h2>About</h2></div>
+        <p>I'm a product designer based in Malmö, Sweden, born and raised in the countryside of Brazil — which gave me a curious mind and a love of storytelling that still shapes how I design.</p>
+        <p>I started in advertising, graphic design and motion, and spent five years teaching design before moving fully into UX. That background means I think about <strong>both the system and the feeling</strong>: how a product works, and how it makes someone feel while they use it.</p>
+        <p>I work across product, branding and visual storytelling — from research and interfaces for SaaS tools, to brand identities and motion for web3. My approach is human-centred, and I believe it's the small, considered details that make an experience feel effortless.</p>
+        <div class="cta" style="margin-top:24px;display:flex;gap:14px;flex-wrap:wrap">
+          <a class="btn" href="#contact">Work with me</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/herickzerunian/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv">
+      <div>
+        <h3>Experience</h3>
+        <div class="row"><div><div class="t">Klaravik</div><div class="s">UX and Product Designer · online auctions</div></div><div class="yr">2026</div></div>
+        <div class="row"><div><div class="t">Malmö Brewing Co</div><div class="s">Graphic Designer</div></div><div class="yr">2024–2026</div></div>
+        <div class="row"><div><div class="t">HyperPlay</div><div class="s">Digital Designer · web3 game launcher</div></div><div class="yr">2023–2024</div></div>
+        <div class="row"><div><div class="t">Absolute Climate</div><div class="s">Brand Designer · carbon-removal QA</div></div><div class="yr">2024</div></div>
+        <div class="row"><div><div class="t">blankt</div><div class="s">UX Designer · SaaS design editor</div></div><div class="yr">2022–2023</div></div>
+        <div class="row"><div><div class="t">Bosta em Lata</div><div class="s">Art Director</div></div><div class="yr">2019–2023</div></div>
+        <div class="row"><div><div class="t">Senac</div><div class="s">Teacher · advertising &amp; design</div></div><div class="yr">2016–2021</div></div>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <div class="row"><div><div class="t">Hyper Island</div><div class="s">Higher Vocational Degree — UX Design</div></div><div class="yr">2021–2023</div></div>
+        <div class="row"><div><div class="t">Senac</div><div class="s">Postgraduate — Digital Marketing</div></div><div class="yr">2018–2020</div></div>
+        <div class="row"><div><div class="t">Unilago</div><div class="s">Bachelor — Advertising &amp; Communication</div></div><div class="yr">2008–2012</div></div>
+
+        <h3 style="margin-top:36px">Tools</h3>
+        <div class="tools">
+          <span class="pill">Figma</span><span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">InDesign</span><span class="pill">After Effects</span><span class="pill">Premiere</span><span class="pill">Blender</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact">
+    <h2>Let's make something great together.</h2>
+    <p>Open to product / UX design opportunities and collaborations.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:zerunian@gmail.com">zerunian@gmail.com</a>
+      <a class="btn btn-ghost" href="tel:+46706663183">+46 70 666 31 83</a>
+      <a class="btn btn-ghost" href="CV-Herick.pdf" download>Download CV</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Herick Zerunian — Product Designer</div>
+    <div style="display:flex;gap:20px">
+      <a href="https://www.behance.net/herickzerunian" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/herickzerunian/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/herick.zerunian/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
